@@ -1,6 +1,15 @@
 {
   "identifier": "workspace",
-  "description": "Export a presentation from the Powerplay workspace.",
+  "description": "Manage local Powerplay workspace projects, settings, AI generation, and HTML export.",
   "windows": ["main"],
-  "permissions": ["allow-export-deck"]
+  "permissions": [
+    "allow-load-workspace",
+    "allow-pick-workspace-folder",
+    "allow-save-settings",
+    "allow-create-project",
+    "allow-add-reference-files",
+    "allow-remove-reference-file",
+    "allow-send-chat-message",
+    "allow-export-deck"
+  ]
 }

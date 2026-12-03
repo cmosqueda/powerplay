@@ -51,11 +51,24 @@ body { margin: 0; height: 100dvh; display: grid; place-items: center; overflow: 
 [data-theme="editorial"] .cover::after, [data-theme="midnight"] .cover::after { content: none; }
 [data-theme="editorial"] :is(h1, h2) { font-family: Georgia, serif; }
 [data-theme="editorial"] .body { color: #4e3a2e; }
+[data-theme="editorial"] .steps-list li { background: #ecdec0; border-top-color: #704427; }
+[data-theme="editorial"] .steps-list p { color: #4e3a2e; }
 [data-theme="editorial"] .controls :is(output, button) { color: #39281e; }
 [data-theme="editorial"] .controls button { background: #faf0dc; border-color: #90785e; }
 [data-theme="midnight"] { --accent: #add7ff; }
 [data-theme="midnight"] .slide { background: radial-gradient(ellipse at 90% 90%, #2b51a0, transparent 70%), #10172c; }
 [data-theme="midnight"] .body { color: #d4e5ff; }
+[data-theme="midnight"] .steps-list li { background: #192647; border-top-color: #add7ff; }
+[data-theme="midnight"] .steps-list p { color: #d4e5ff; }
+[data-theme="custom"] { --accent: var(--deck-accent, #ddf792); color: var(--deck-ink, #f4f8eb); }
+[data-theme="custom"] .slide { background: radial-gradient(ellipse at 86% 86%, var(--deck-bg-accent, #2a4835), transparent 68%), var(--deck-bg, #15201b); }
+[data-theme="custom"] .cover::after { content: none; }
+[data-theme="custom"] :is(h1, h2) { font-family: var(--deck-heading-font, "Segoe UI", system-ui, sans-serif); }
+[data-theme="custom"] .body { color: var(--deck-body, #d5e0d4); }
+[data-theme="custom"] .steps-list li { background: var(--deck-surface, #23342a); border-top-color: var(--deck-accent, #ddf792); }
+[data-theme="custom"] .steps-list p { color: var(--deck-body, #d5e0d4); }
+[data-theme="custom"] .controls :is(output, button) { color: var(--deck-ink, #f4f8eb); }
+[data-theme="custom"] .controls button { background: var(--deck-surface, #23342a); border-color: color-mix(in srgb, var(--deck-ink, #f4f8eb) 35%, transparent); }
 .slide :is(h1, h2, .body, .kicker) { overflow-wrap: anywhere; }
 .slide h1.long-title, .slide h2.long-title { font-size: 5.8cqw; max-width: 74cqw; }
 @media (prefers-reduced-motion: reduce) {

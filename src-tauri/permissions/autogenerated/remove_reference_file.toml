@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-remove-reference-file"
+description = "Enables the remove_reference_file command without any pre-configured scope."
+commands.allow = ["remove_reference_file"]
+
+[[permission]]
+identifier = "deny-remove-reference-file"
+description = "Denies the remove_reference_file command without any pre-configured scope."
+commands.deny = ["remove_reference_file"]

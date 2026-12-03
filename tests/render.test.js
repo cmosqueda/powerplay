@@ -5,6 +5,7 @@ import test from "node:test";
 
 import { renderDeck } from "../web/deck/render.js";
 import { createDraft } from "../web/draft.js";
+import { createSeedProjects, generateVersionFromPrompt } from "../web/prototype-data.js";
 import { sampleDeck } from "../web/sample.js";
 
 test("a brief becomes a themed cover and one slide per nonblank outline line", () => {
@@ -51,4 +52,41 @@ test("the sandboxed preview inlines the player script allowed by the app CSP", a
   const hash = createHash("sha256").update(script).digest("base64");
   assert.ok(html.includes(`<script>${script}</script>`));
   assert.ok(config.app.security.csp.includes(`'sha256-${hash}'`));
+});
+
+test("prototype chat prompt generation produces a valid renderable next version", () => {
+  const [project] = createSeedProjects();
+  const { output, theme } = generateVersionFromPrompt({
+    project,
+    prompt: "Switch to Editorial warm paper style\nHighlight buyer retention\nClose with Q3 milestones",
+    theme: "alpine",
+  });
+  assert.equal(output.number, 3);
+  assert.equal(output.label, "Version 3");
+  assert.equal(theme, "editorial");
+  const html = renderDeck(output.deck);
+  assert.match(html, /data-theme="editorial"/);
+  assert.match(html, /Highlight buyer retention/);
+});
+
+test("custom deck style renders sanitized CSS variables without breaking escaping", () => {
+  const html = renderDeck({
+    title: "Custom brand deck",
+    theme: "custom-1",
+    customStyle: {
+      bg: "#121826",
+      bgAccent: "#3344aa",
+      surface: "#1e273d",
+      ink: "#ffffff",
+      body: "#cbd5e1",
+      accent: "red; background:url(x)",
+      headingFont: "serif",
+    },
+    slides: [{ layout: "cover", title: "Hello custom style" }],
+  });
+  assert.match(html, /data-theme="custom"/);
+  assert.match(html, /--deck-bg:#121826/);
+  assert.match(html, /--deck-accent:#ddf792/);
+  assert.doesNotMatch(html, /background:url/);
+  assert.doesNotMatch(html, /summit\.jpg/);
 });
