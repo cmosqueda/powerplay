@@ -1,0 +1,6 @@
+{
+  "identifier": "workspace",
+  "description": "Export a presentation from the Powerplay workspace.",
+  "windows": ["main"],
+  "permissions": ["allow-export-deck"]
+}

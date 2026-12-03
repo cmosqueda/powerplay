@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Powerplay",
+  "version": "0.1.0",
+  "identifier": "com.powerplay.studio",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "frontendDist": "../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Powerplay",
+        "width": 1200,
+        "height": 820,
+        "minWidth": 540,
+        "minHeight": 480
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self' 'sha256-pGL8jvIY9qUpt4Gx5ogPYTd3/GoDDkIYWupFMaSvUE4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; frame-src 'self' about:; base-uri 'none'; form-action 'none'",
+      "capabilities": ["workspace"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"]
+  }
+}

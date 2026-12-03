@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Powerplay</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div class="studio">
+    <aside class="sidebar" aria-label="Workspace">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div>Powerplay<small>Presentation studio</small></div></div>
+      <nav class="projects" aria-label="Presentations">
+        <h2>Presentations</h2>
+        <button type="button" id="sample-project" aria-current="true">The next market<small>Example deck</small></button>
+        <button type="button" id="draft-project" aria-current="false">Untitled draft<small>In this session</small></button>
+      </nav>
+    </aside>
+    <header class="topbar">
+      <span class="breadcrumb">Studio <span aria-hidden="true">/</span> <strong id="breadcrumb-title">The next market</strong></span>
+      <div class="actions">
+        <button class="button" type="button" id="fullscreen" disabled>Present</button>
+        <button class="button primary" type="button" id="export" disabled>Export HTML <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="editor" aria-labelledby="deck-title">
+        <header class="editor-header">
+          <div>
+            <p class="deck-label" id="deck-label">Example deck</p>
+            <h1 id="deck-title">The next market</h1>
+          </div>
+          <span class="slide-count" id="slide-count"></span>
+        </header>
+        <div class="viewer">
+          <div class="screen">
+            <iframe id="preview" class="preview" title="Presentation preview" sandbox="allow-scripts" allowfullscreen></iframe>
+          </div>
+          <div class="toolbar" aria-label="Presentation controls">
+            <span>Live preview</span>
+            <div class="navigation">
+              <button class="icon-button" type="button" id="previous" aria-label="Previous slide" disabled>←</button>
+              <output id="position" aria-live="polite"></output>
+              <button class="icon-button" type="button" id="next" aria-label="Next slide" disabled>→</button>
+            </div>
+          </div>
+        </div>
+        <section class="storyboard" aria-labelledby="slides-heading">
+          <h2 id="slides-heading">Storyboard</h2>
+          <ol class="slide-list" id="slide-list"></ol>
+        </section>
+        <p id="status" class="status" role="status"></p>
+      </section>
+      <aside class="brief" aria-labelledby="brief-heading">
+        <h2 id="brief-heading">Presentation brief</h2>
+        <p class="brief-intro">Build a draft from your outline.</p>
+        <form id="brief-form">
+          <label for="brief-title">Title</label>
+          <input id="brief-title" name="title" placeholder="e.g. Product launch" maxlength="80" required>
+          <label for="brief-audience">Audience <span>Optional</span></label>
+          <input id="brief-audience" name="audience" placeholder="e.g. Leadership team" maxlength="64">
+          <label for="brief-summary">Content brief <span>Optional</span></label>
+          <textarea id="brief-summary" name="summary" rows="3" maxlength="400" placeholder="What should the audience take away?"></textarea>
+          <label for="brief-theme">Design style</label>
+          <select id="brief-theme" name="theme">
+            <option value="alpine">Alpine · forest green</option>
+            <option value="editorial">Editorial · warm paper</option>
+            <option value="midnight">Midnight · electric blue</option>
+          </select>
+          <label for="brief-outline">Slide outline <span>Optional</span></label>
+          <textarea id="brief-outline" name="outline" rows="3" maxlength="1000" aria-describedby="outline-hint" placeholder="The opportunity&#10;Our approach&#10;Next steps"></textarea>
+          <p id="outline-hint" class="field-hint">One slide title per line, after the cover.</p>
+          <fieldset class="references">
+            <legend>Reference files <span>Optional</span></legend>
+            <input id="references" type="file" multiple hidden>
+            <button class="button add-files" type="button" id="add-files">＋ Add files</button>
+            <ul id="reference-list" class="reference-list" aria-label="Selected files"></ul>
+            <p class="field-hint">Selected files stay local. Content extraction is pending.</p>
+          </fieldset>
+          <button type="submit" id="preview-draft" class="button primary draft-action" disabled>Preview draft <span aria-hidden="true">→</span></button>
+          <p id="draft-status" class="field-hint" role="status"></p>
+        </form>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

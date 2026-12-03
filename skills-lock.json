@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "rocket-skill": {
+      "commit": "4c313f4dc2fbacc5186175eba210edee060c4151",
+      "computedHash": "562edd78ad782beda066997a4410327ad917a2ba525d19017c027b9e12d0e660",
+      "skillPath": "SKILL.md",
+      "source": "cmosqueda/rocket-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
