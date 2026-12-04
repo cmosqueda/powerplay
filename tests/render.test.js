@@ -90,3 +90,61 @@ test("custom deck style renders sanitized CSS variables without breaking escapin
   assert.doesNotMatch(html, /background:url/);
   assert.doesNotMatch(html, /summit\.jpg/);
 });
+
+test("custom visual slides, SVG animations, metrics, and CSS are rendered and sanitized", () => {
+  const html = renderDeck({
+    schemaVersion: 2,
+    title: "Animated Visual Deck",
+    theme: "midnight",
+    customCss: "@import url(https://evil.test/x.css); @keyframes flow { to { stroke-dashoffset: -24; } } .box { background: url(https://evil.test/a.png); filter: url(#glow); }</style><script>bad()</script>",
+    slides: [
+      {
+        layout: "custom",
+        title: "Hero visual",
+        transition: "zoom",
+        motion: "dramatic",
+        surface: "deep",
+        html: '<div class="box" onclick="alert(1)"><script>evil()</script><svg viewBox="0 0 200 100" onload="bad()"><defs><linearGradient id="g1"></linearGradient></defs><path d="M0 80 L200 20" stroke="var(--deck-accent)" data-anim="draw" /></svg><strong data-count-to="94.5" data-suffix="%">94.5%</strong></div>',
+      },
+      {
+        layout: "split",
+        title: "KPI momentum",
+        body: "Retention climbed across every cohort.",
+        visual: '<svg viewBox="0 0 120 60"><rect x="10" y="10" width="80" height="20" data-anim="bar-x" /></svg>',
+        metrics: [{ value: "91.4%", label: "Retention", trend: "+24 pts" }],
+      },
+    ],
+  });
+
+  assert.match(html, /data-transition="zoom"/);
+  assert.match(html, /data-motion="dramatic"/);
+  assert.match(html, /data-surface="deep"/);
+  assert.match(html, /<svg viewBox="0 0 200 100">/);
+  assert.match(html, /<linearGradient id="g1">/);
+  assert.match(html, /data-anim="draw"/);
+  assert.match(html, /data-count-to="94\.5"/);
+  assert.match(html, /@keyframes flow/);
+  assert.match(html, /url\(#glow\)/);
+  assert.match(html, /91\.4%/);
+  assert.match(html, /data-anim="bar-x"/);
+  assert.doesNotMatch(html, /onclick|onload|evil\(\)|evil\.test|bad\(\)/);
+});
+
+test("attached images become offline src values in preview and export", () => {
+  const image = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  const deck = {
+    title: "Attached image",
+    theme: "midnight",
+    imageAssets: { photo: image, external: "https://example.com/photo.jpg" },
+    slides: [
+      { title: "Hero", html: '<img src="asset:photo" alt="Photo" srcset="https://example.com/photo2.jpg 2x">' },
+      { title: "Detail", visual: '<img src=asset:photo alt="Detail"><img src="asset:missing"><img src="asset:external">' },
+    ],
+  };
+  for (const options of [{}, { css: "", script: "" }]) {
+    const html = renderDeck(deck, options);
+    assert.equal(html.split(`src="${image}"`).length - 1, 2);
+    assert.match(html, /alt="Photo"/);
+    assert.doesNotMatch(html, /asset:|example\.com/);
+  }
+});

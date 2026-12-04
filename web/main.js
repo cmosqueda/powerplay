@@ -743,8 +743,9 @@ function createSlideTile(slide, index, deck) {
   const number = document.createElement("span");
   const title = document.createElement("span");
 
+  const slideTitle = (slide.title && slide.title.trim()) ? slide.title : `Slide ${index + 1}`;
   const theme = deck.customStyle ? "custom" : (deck.theme ?? "alpine");
-  thumbnail.className = `tile ${slide.layout} ${theme}`;
+  thumbnail.className = `tile ${slide.layout || "statement"} ${theme}`;
   if (deck.customStyle) {
     const t = deck.customStyle;
     thumbnail.style.background = `radial-gradient(ellipse at 85% 75%, ${t.bgAccent || "#2a4835"}, transparent 72%), ${t.bg || "#15201b"}`;
@@ -752,16 +753,16 @@ function createSlideTile(slide, index, deck) {
     thumbnail.style.fontFamily = headingFontFamily(t.headingFont);
   }
   thumbnail.setAttribute("aria-hidden", "true");
-  thumbnailTitle.textContent = slide.title;
+  thumbnailTitle.textContent = slideTitle;
   thumbnail.append(thumbnailTitle);
 
   caption.className = "tile-caption";
   number.textContent = String(index + 1).padStart(2, "0");
-  title.textContent = slide.title;
+  title.textContent = slideTitle;
   caption.append(number, title);
 
   button.type = "button";
-  button.setAttribute("aria-label", `Slide ${index + 1}, ${slide.title}`);
+  button.setAttribute("aria-label", `Slide ${index + 1}, ${slideTitle}`);
   button.append(thumbnail, caption);
   button.disabled = true;
   button.addEventListener("click", () => showSlide(index));
@@ -1265,8 +1266,9 @@ refineInChatBtn.addEventListener("click", () => {
   const output = getActiveOutput();
   activeView = { type: "chat" };
   renderAll();
-  if (output && !chatInput.value.trim()) {
-    chatInput.value = `Update ${output.label}: `;
+  if (output) {
+    const draft = chatInput.value.replace(/^Update Version \d+:\s*/, "");
+    chatInput.value = `Update ${output.label}: ${draft}`;
   }
   chatInput.focus();
 });
@@ -1306,6 +1308,7 @@ chatForm.addEventListener("submit", async (event) => {
   const customStyle = getCustomTokensForStyleId(project.theme);
 
   if (isDesktop) {
+    const baseOutput = project.outputs.find((output) => prompt.startsWith(`Update ${output.label}:`));
     isGenerating = true;
     chatInput.value = "";
     renderChatView();
@@ -1315,6 +1318,7 @@ chatForm.addEventListener("submit", async (event) => {
           projectId: project.id,
           prompt,
           theme: project.theme,
+          baseOutputId: baseOutput?.id,
           customStyle,
         },
       });
@@ -1406,7 +1410,9 @@ refUseInChatBtn.addEventListener("click", () => {
   if (!ref) return;
   activeView = { type: "chat" };
   renderAll();
-  chatInput.value = `Use insights from ${ref.name} to update the next version of this deck: `;
+  chatInput.value = /\.(png|jpe?g|webp|gif)$/i.test(ref.name)
+    ? `Place the attached image "${ref.name}" in the presentation. `
+    : `Use insights from ${ref.name} to update the next version of this deck: `;
   chatInput.focus();
 });
 

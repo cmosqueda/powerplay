@@ -1,17 +1,42 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct SlideItem {
+    #[serde(default)]
     pub title: String,
+    #[serde(default)]
     pub body: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct SlideMetric {
+    #[serde(default)]
+    pub value: String,
+    #[serde(default)]
+    pub label: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detail: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trend: Option<String>,
+}
+
+fn default_slide_layout() -> String {
+    "statement".to_string()
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Slide {
+    #[serde(default = "default_slide_layout")]
     pub layout: String,
+    #[serde(default)]
     pub title: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub kicker: Option<String>,
@@ -19,6 +44,20 @@ pub struct Slide {
     pub body: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<SlideItem>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub metrics: Option<Vec<SlideMetric>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub visual: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub html: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub css: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transition: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub motion: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -48,7 +87,7 @@ pub struct SavedDeckStyle {
     pub tokens: DeckStyleTokens,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Deck {
     #[serde(default = "default_schema_version")]
@@ -58,6 +97,10 @@ pub struct Deck {
     pub theme: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_style: Option<DeckStyleTokens>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub custom_css: Option<String>,
+    #[serde(default, skip_serializing_if = "HashMap::is_empty")]
+    pub image_assets: HashMap<String, String>,
     pub slides: Vec<Slide>,
 }
 
@@ -248,6 +291,8 @@ pub struct SendChatInput {
     pub project_id: String,
     pub prompt: String,
     pub theme: String,
+    #[serde(default)]
+    pub base_output_id: Option<String>,
     #[serde(default)]
     pub custom_style: Option<DeckStyleTokens>,
 }

@@ -87,6 +87,8 @@ pub fn mime_from_extension(path: &Path) -> String {
         Some("pdf") => "application/pdf".into(),
         Some("png") => "image/png".into(),
         Some("jpg" | "jpeg") => "image/jpeg".into(),
+        Some("gif") => "image/gif".into(),
+        Some("webp") => "image/webp".into(),
         _ => "application/octet-stream".into(),
     }
 }
@@ -360,47 +362,52 @@ pub fn ensure_workspace_seeded(workspace_dir: &Path) -> io::Result<()> {
         title: "The next market".into(),
         theme: "alpine".into(),
         custom_style: None,
+        custom_css: None,
+        image_assets: HashMap::new(),
         slides: vec![
             Slide {
                 layout: "cover".into(),
                 title: "The next market".into(),
                 kicker: Some("Expansion strategy".into()),
                 body: Some("A phased approach to testing demand and choosing where to grow.".into()),
-                items: None,
+                ..Default::default()
             },
             Slide {
                 layout: "statement".into(),
                 title: "Prove demand before scaling".into(),
                 kicker: Some("The opportunity".into()),
                 body: Some("Start in one market. Use customer interviews to identify a buyer segment, then run a paid pilot with that group.".into()),
-                items: None,
+                ..Default::default()
             },
             Slide {
                 layout: "steps".into(),
                 title: "A 90-day pilot".into(),
                 kicker: Some("The approach".into()),
-                body: None,
                 items: Some(vec![
                     SlideItem {
                         title: "Discover".into(),
                         body: "Interview buyers and map the alternatives they already use.".into(),
+                        ..Default::default()
                     },
                     SlideItem {
                         title: "Pilot".into(),
                         body: "Launch one offer with a local partner and track paid sign-ups.".into(),
+                        ..Default::default()
                     },
                     SlideItem {
                         title: "Decide".into(),
                         body: "Review retention and acquisition cost before expanding.".into(),
+                        ..Default::default()
                     },
                 ]),
+                ..Default::default()
             },
             Slide {
                 layout: "statement".into(),
                 title: "Start with one partner".into(),
                 kicker: Some("Next step".into()),
                 body: Some("Choose a launch partner and set the pilot’s budget and success criteria before signing.".into()),
-                items: None,
+                ..Default::default()
             },
         ],
     };
@@ -651,15 +658,13 @@ pub fn create_project_on_disk(
             title: trimmed_title.to_string(),
             kicker: Some(resolved_audience.clone()),
             body: Some(lines.first().cloned().unwrap_or_else(|| trimmed_brief.to_string())),
-            items: None,
+            ..Default::default()
         }];
         for line in lines.iter().skip(if lines.len() > 1 { 0 } else { 1 }).take(12) {
             slides.push(Slide {
                 layout: "statement".into(),
                 title: line.chars().take(90).collect(),
-                kicker: None,
-                body: None,
-                items: None,
+                ..Default::default()
             });
         }
         let deck = Deck {
@@ -667,6 +672,8 @@ pub fn create_project_on_disk(
             title: trimmed_title.to_string(),
             theme: saved_theme.clone(),
             custom_style,
+            custom_css: None,
+            image_assets: HashMap::new(),
             slides,
         };
         let v1 = write_project_version(
@@ -763,8 +770,15 @@ pub fn copy_references_into_project(
         record
             .references
             .retain(|existing| existing.stored_name.as_deref() != Some(&stored_name));
+        let id = format!("ref-{stamp}-{idx}");
+        let mut unique_id = id.clone();
+        let mut suffix = 2;
+        while record.references.iter().any(|reference| reference.id == unique_id) {
+            unique_id = format!("{id}-{suffix}");
+            suffix += 1;
+        }
         record.references.push(ReferenceFile {
-            id: format!("ref-{stamp}-{idx}"),
+            id: unique_id,
             name: original_name,
             size,
             file_type,

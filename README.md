@@ -2,7 +2,7 @@
 
 Powerplay is a Windows-first Tauri desktop app for creating animated HTML presentations.
 
-The studio includes a brief editor, reference picker, storyboard, interactive preview, and offline HTML export. The desktop export saves a complete deck folder under a new version number. The browser preview downloads a single portable HTML file.
+The studio includes project chat, a reference picker, a storyboard, an interactive preview, and offline HTML export. Desktop export saves a complete deck folder under a new version number. The browser preview downloads a single portable HTML file.
 
 ## Browser preview
 
@@ -12,7 +12,7 @@ Run the following command from the project root with Node 22 or later installed.
 npm run dev
 ```
 
-Open [the local workspace](http://127.0.0.1:1420). Explore the example, or enter a title and outline in **Presentation brief** and select **Preview draft** to build a deck locally. Use the storyboard or arrow buttons to navigate. In fullscreen or in the exported file, use the arrow keys, Page Up and Page Down, or Home and End.
+Open the local workspace to explore the sample, create a draft, or try simulated generation in Chat. Use the storyboard or arrow buttons to navigate. In fullscreen or in the exported file, use the arrow keys, Page Up and Page Down, or Home and End. [Local workspace](http://127.0.0.1:1420)
 
 ## Windows desktop development
 
@@ -25,7 +25,9 @@ cargo install tauri-cli --version '^2' --locked
 cargo tauri dev
 ```
 
-The desktop command starts its own frontend server. Stop any browser-preview server on port 1420 before running it. Choose **Export HTML** in the desktop app to select an output folder. Open `The next market/v001/index.html` from that folder in a browser. Keep the files in the version folder together when copying it.
+The desktop command starts its own frontend server. Stop any browser-preview server on port 1420 before running it. Set a provider, model ID, and API key in **Settings** and send your brief in **Chat** for live generation. Attach images under **References** and specify which ones to place in your deck. With Anthropic selected, Claude can inspect attached PNG, JPEG, GIF, and WebP images.
+
+Choose **Export HTML** to select an output folder, then open `index.html` inside the exported version folder. Keep the files in that folder together when copying it.
 
 Run `npm test` to check the deck renderer, relative asset paths, and the preview’s script integrity policy.
 

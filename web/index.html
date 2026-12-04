@@ -142,9 +142,9 @@
 
           <div class="chat-composer-wrap">
             <div class="prompt-suggestions" id="prompt-suggestions" aria-label="Quick prompts">
-              <button type="button" class="chip-btn" data-prompt="Refine the deck into a tighter 4-slide executive pitch with a clear call to action.">Tighten executive pitch</button>
-              <button type="button" class="chip-btn" data-prompt="Add a 3-step rollout plan covering discovery, pilot launch, and scale decision.">Add 3-step rollout</button>
-              <button type="button" class="chip-btn" data-prompt="Rewrite the cover and key statement slides to emphasize measurable outcomes.">Emphasize outcomes</button>
+              <button type="button" class="chip-btn" data-prompt="Redesign this deck with animated SVG charts, a flow diagram, and bespoke visual layouts.">Add animated charts &amp; diagrams</button>
+              <button type="button" class="chip-btn" data-prompt="Add a KPI metrics slide with animated counters and a custom bento architecture overview.">Add animated KPIs &amp; bento</button>
+              <button type="button" class="chip-btn" data-prompt="Refine the deck into a tighter 5-slide executive pitch with staggered visual motion.">Tighten visual pitch</button>
             </div>
             <form id="chat-form" class="chat-form">
               <div id="chat-error-banner" class="md-error-banner" role="alert" hidden>
@@ -154,7 +154,7 @@
               <div id="composer-refs" class="composer-refs" hidden></div>
               <div class="composer-shell">
                 <label class="sr-only" for="chat-input">Message Powerplay</label>
-                <textarea id="chat-input" name="prompt" rows="1" placeholder="Describe changes, paste an outline (one slide per line), or ask for a new layout…" required></textarea>
+                <textarea id="chat-input" name="prompt" rows="1" placeholder="Ask for animated charts, SVG diagrams, custom layouts, motion choreography, or paste an outline…" required></textarea>
                 <button type="submit" id="chat-send" class="md-btn md-btn-filled send-btn">
                   <span id="chat-send-label">Send</span>
                   <svg class="md-icon md-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2 .01 7Z"/></svg>
@@ -372,8 +372,8 @@
         </div>
 
         <div class="md-field">
-          <label for="new-project-brief">Opening prompt or outline <span>Optional</span></label>
-          <textarea id="new-project-brief" name="brief" rows="3" maxlength="800" placeholder="Describe the presentation or list one slide title per line to generate Version 1 right away…"></textarea>
+          <label for="new-project-brief">Draft outline <span>Optional</span></label>
+          <textarea id="new-project-brief" name="brief" rows="3" maxlength="800" placeholder="Add an outline for a local draft. Use Chat for AI generation."></textarea>
         </div>
 
         <footer class="modal-footer">

@@ -230,14 +230,19 @@ async fn send_chat_message(
             .map(|style| style.tokens.clone())
     });
 
-    let generated =
-        ai::generate_deck(&settings, &project, &prompt, &input.theme, resolved_custom_style)
-            .await?;
+    let base_output = match input.base_output_id.as_deref() {
+        Some(id) => Some(
+            project.outputs.iter().find(|output| output.id == id)
+                .ok_or("The selected presentation version could not be found.")?,
+        ),
+        None => project.outputs.first(),
+    };
+    let generated = ai::generate_deck(
+        &settings, &project, &project_dir, base_output, &prompt, &input.theme, resolved_custom_style,
+    )
+    .await?;
 
-    let parent_version = project
-        .outputs
-        .first()
-        .map(|latest| format!("v{:03}", latest.number));
+    let parent_version = base_output.map(|output| format!("v{:03}", output.number));
 
     let write_dir = project_dir.clone();
     let user_prompt = prompt.clone();
